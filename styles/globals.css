@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* ================================
+   LaughTech - Global Styles
+   90's Retro-Tech Theme
+   ================================ */
+
+/* CSS Custom Properties - Color Palette */
+:root {
+    --bg-main: #0B0E14;
+    --bg-card: #111827;
+    --primary: #F4C430;
+    --secondary: #38BDF8;
+    --accent: #A855F7;
+    --text-main: #E5E7EB;
+    --text-muted: #9CA3AF;
+
+    /* Font variables */
+    --font-heading: var(--font-space-grotesk);
+    --font-body: var(--font-inter);
+}
+
+/* Tailwind v4 theme configuration */
+@theme inline {
+    /* Colors */
+    --color-bg-main: var(--bg-main);
+    --color-bg-card: var(--bg-card);
+    --color-primary: var(--primary);
+    --color-secondary: var(--secondary);
+    --color-accent: var(--accent);
+    --color-text-main: var(--text-main);
+    --color-text-muted: var(--text-muted);
+
+    /* Fonts */
+    --font-heading: var(--font-space-grotesk);
+    --font-body: var(--font-inter);
+
+    /* Retro glow support */
+    --shadow-glow-primary: 0 0 20px rgba(244, 196, 48, 0.3);
+    --shadow-glow-secondary: 0 0 20px rgba(56, 189, 248, 0.3);
+    --shadow-glow-accent: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* ================================
+   Global Base Styles
+   ================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================
+   Typography
+   ================================ */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    line-height: 1.3;
+}
+
+h4 {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.4;
+}
+
+p,
+span,
+a,
+li {
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* ================================
+   Selection Styling
+   ================================ */
+
+::selection {
+    background-color: var(--primary);
+    color: var(--bg-main);
+}
+
+/* ================================
+   Scrollbar Styling (Subtle Retro)
+   ================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-card);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ================================
+   Focus Styles (Accessibility)
+   ================================ */
+
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ================================
+   Utility Classes for Retro Glow
+   ================================ */
+
+.glow-primary {
+    box-shadow: 0 0 20px rgba(244, 196, 48, 0.3);
+}
+
+.glow-secondary {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.glow-accent {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* Text glow effects */
+.text-glow-primary {
+    text-shadow: 0 0 10px rgba(244, 196, 48, 0.5), 0 0 20px rgba(244, 196, 48, 0.3);
+}
+
+.text-glow-secondary {
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5), 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+/* ================================
+   Pixel Grid Pattern (90's Retro)
+   ================================ */
+
+.pixel-grid {
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.dotted-pattern {
+    background-image: radial-gradient(rgba(244, 196, 48, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+/* ================================
+   Glow Pulse Animation
+   ================================ */
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(244, 196, 48, 0.4), 0 0 40px rgba(244, 196, 48, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(244, 196, 48, 0.6), 0 0 60px rgba(244, 196, 48, 0.3);
+    }
+}
+
+.glow-pulse-hover:hover {
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* ================================
+   Navbar Neon Border
+   ================================ */
+
+.navbar-border {
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 1px 0 rgba(244, 196, 48, 0.1);
+}
